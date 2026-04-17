@@ -1,7 +1,6 @@
 import glob
 import os
 
-import torch
 from setuptools import find_packages, setup
 from torch.utils.cpp_extension import (
     CUDA_HOME,
@@ -18,7 +17,7 @@ def get_extensions():
     if debug_mode:
         print("Compiling in debug mode")
 
-    use_cuda = torch.cuda.is_available() and CUDA_HOME is not None
+    use_cuda = CUDA_HOME is not None
     Extension = CUDAExtension if use_cuda else CppExtension
 
     extra_link_args = []
