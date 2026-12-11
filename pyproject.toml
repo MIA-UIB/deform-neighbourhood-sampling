@@ -1,26 +1,29 @@
 [project]
 name = "deform-neighbourhood-sampling"
-version = "0.1.1"
-authors = [
-    {name = "Marco Sánchez Beeckman", email = "marco.sanchez@uib.es"}
-]
-description = "A torch custom operator for deformable neighbourhood sampling"
+version = "1.0.0rc1"
+description = "Deformable neighbourhood sampling: a PyTorch custom operator (CUDA, LibTorch stable ABI)"
 readme = "README.md"
-
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "torch>=2.6.0,<2.7.0"
-]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Marco Sánchez Beeckman", email = "marco.sanchez@uib.es" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.14"]
 
 [project.optional-dependencies]
-cli = [
-    "expecttest"
-]
+test = ["pytest", "expecttest", "numpy"]
 
+[project.urls]
+Repository = "https://github.com/MIA-UIB/deform-neighbourhood-sampling"
 
 [build-system]
-requires = [
-    "setuptools",
-    "torch>=2.6.0,<2.7.0",
-]
+requires = ["setuptools>=77", "torch>=2.14"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = false  # the wheel needs the compiled extension, not csrc/
+
+[tool.setuptools.packages.find]
+include = ["deform_neighbourhood_sampling*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,1 +1,2 @@
 graft deform_neighbourhood_sampling/csrc
+include LICENSE THIRD_PARTY_NOTICES.md README.md
