@@ -17,8 +17,10 @@ nvcc --version | tail -n 2
 rm -rf dist wheelhouse
 # the sdist first, then the wheel built from it (so a file missing from the sdist fails the build)
 "$PYTHON" -m build --no-isolation --outdir dist .
-# torch and the CUDA runtime come from the user's torch installation: never vendor them into the wheel
-"$PYTHON" -m auditwheel repair --plat manylinux_2_28_x86_64 \
+# torch and the CUDA runtime come from the user's torch installation: never vendor them into the wheel.
+# --only-plat: exactly manylinux_2_28 (auditwheel would otherwise add the compatible manylinux_2_24 to the file name,
+# and the download URLs in the README would change).
+"$PYTHON" -m auditwheel repair --plat manylinux_2_28_x86_64 --only-plat \
     --exclude 'libc10*.so' --exclude 'libtorch*.so' --exclude 'libcudart.so.*' \
     --wheel-dir wheelhouse dist/*.whl
 cp dist/*.tar.gz wheelhouse/
