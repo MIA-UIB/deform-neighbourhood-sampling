@@ -1,6 +1,6 @@
 [project]
 name = "deform-neighbourhood-sampling"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Deformable neighbourhood sampling: a PyTorch custom operator (CUDA, LibTorch stable ABI)"
 readme = "README.md"
 license = "MIT"

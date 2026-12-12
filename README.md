@@ -67,7 +67,7 @@ to the [GitHub releases](https://github.com/MIA-UIB/deform-neighbourhood-samplin
 
 ```toml
 [tool.uv.sources]
-deform-neighbourhood-sampling = { url = "https://github.com/MIA-UIB/deform-neighbourhood-sampling/releases/download/v1.0.0rc1/deform_neighbourhood_sampling-1.0.0rc1-cp310-abi3-manylinux_2_28_x86_64.whl" }
+deform-neighbourhood-sampling = { url = "https://github.com/MIA-UIB/deform-neighbourhood-sampling/releases/download/v1.0.0/deform_neighbourhood_sampling-1.0.0-cp310-abi3-manylinux_2_28_x86_64.whl" }
 ```
 
 or `pip install <wheel URL>`. The wheel ships SASS for compute capabilities 7.5, 8.0, 8.6, 8.9, 9.0, 10.0 and 12.0
@@ -85,7 +85,7 @@ export MAX_JOBS=8
 pip install --no-build-isolation .           # against the installed torch (or let pip build in isolation)
 ```
 
-With uv, from git: `uv add "deform-neighbourhood-sampling @ git+https://github.com/MIA-UIB/deform-neighbourhood-sampling@v1.0.0rc1"`.
+With uv, from git: `uv add "deform-neighbourhood-sampling @ git+https://github.com/MIA-UIB/deform-neighbourhood-sampling@v1.0.0"`.
 An isolated build installs the newest PyPI torch (CUDA 13), whose CUDA major must match `CUDA_HOME`; to build
 against the project's own torch instead, add `no-build-isolation-package = ["deform-neighbourhood-sampling"]` to
 `[tool.uv]` (then torch must be installed first). The environment variables above can be added to
